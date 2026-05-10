@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio Integral · 1er Cuatrimestre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4f0;
+  --card: #fffefb;
+  --border: #e5dfd6;
+  --text: #28241f;
+  --muted: #8a8278;
+  --accent: #b5541e;
+  --accent2: #3a5a8c;
+
+  --org:     #fde9d8; --org-dk:  #b5541e; --org-br:  #f0c0a0;
+  --ana:     #dff2e8; --ana-dk:  #256b48; --ana-br:  #a0d8ba;
+  --adi:     #e2e8f8; --adi-dk:  #2e4a90; --adi-br:  #aab8f0;
+  --gym:     #fef4d0; --gym-dk:  #906818; --gym-br:  #ecd880;
+  --per:     #f0e6f8; --per-dk:  #6030a0; --per-br:  #cca8f0;
+  --exm:     #fde2e2; --exm-dk:  #b02020; --exm-br:  #f0a8a8;
+  --rec:     #fff0d4; --rec-dk:  #a05818; --rec-br:  #f0cc88;
+
+  --nav-h: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── GRAIN ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(247,244,240,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 1.5rem; gap: 0.5rem;
+  overflow-x: auto; white-space: nowrap;
+}
+nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--text); color: var(--bg);
+  border-color: var(--text);
+}
+
+/* ── HERO ── */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: 3rem 2rem 2rem;
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: end; gap: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.08;
+  color: var(--text);
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero p { font-size: 0.85rem; color: var(--muted); font-weight: 300; margin-top: 0.5rem; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.leg {
+  display: flex; align-items: center; gap: 0.35rem;
+  font-size: 0.72rem; font-weight: 500; color: var(--muted);
+}
+.leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  max-width: 1100px; margin: 1.5rem auto 0;
+  padding: 0 2rem;
+}
+.progress-info {
+  display: flex; justify-content: space-between;
+  font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem;
+}
+.progress-track {
+  height: 5px; background: var(--border); border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #e07a38);
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── SECTIONS ── */
+.section-wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding: 2.5rem 2rem 0.5rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-title .icon { font-size: 1.2rem; }
+.section-sub {
+  font-size: 0.8rem; color: var(--muted); margin-bottom: 1.6rem;
+}
+
+/* ── WEEKS ── */
+.week-section { margin-bottom: 2.5rem; }
+
+.week-header {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 1rem; padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+.week-badge {
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--border); color: var(--muted);
+  padding: 0.2rem 0.55rem; border-radius: 3px;
+}
+.week-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+}
+.week-note {
+  margin-left: auto; font-size: 0.73rem;
+  font-weight: 600; color: var(--accent);
+}
+
+/* ── DAYS GRID ── */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.9rem;
+}
+
+.day-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.day-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+
+.day-card.exam-day {
+  border-color: var(--exm-br);
+  box-shadow: inset 3px 0 0 var(--exm-dk);
+}
+.day-card.exam-day .day-header { background: var(--exm); }
+
+.day-card.recup-day {
+  border-color: var(--rec-br);
+  box-shadow: inset 3px 0 0 var(--rec-dk);
+}
+.day-card.recup-day .day-header { background: var(--rec); }
+
+.day-header {
+  padding: 0.75rem 1rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.day-name { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.day-date { font-size: 0.72rem; color: var(--muted); }
+
+.task-list { list-style: none; padding: 0.4rem 0; }
+
+.task-item {
+  display: flex; align-items: flex-start; gap: 0.55rem;
+  padding: 0.4rem 1rem;
+  cursor: pointer; user-select: none;
+  transition: background 0.12s;
+}
+.task-item:hover { background: rgba(0,0,0,0.025); }
+
+.chk {
+  width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px;
+  border: 1.5px solid var(--border); border-radius: 3px;
+  transition: all 0.15s; display: flex;
+  align-items: center; justify-content: center;
+}
+.task-item.done .chk { background: var(--accent); border-color: var(--accent); }
+.task-item.done .chk::after { content: '✓'; color: #fff; font-size: 9px; }
+.task-item.done .tlabel { text-decoration: line-through; color: var(--muted); opacity: 0.65; }
+
+.tlabel { font-size: 0.8rem; line-height: 1.4; flex: 1; }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-flex; align-items: center;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 0.12rem 0.4rem;
+  border-radius: 3px; flex-shrink: 0; align-self: center;
+}
+.t-org  { background: var(--org);  color: var(--org-dk);  border: 1px solid var(--org-br); }
+.t-ana  { background: var(--ana);  color: var(--ana-dk);  border: 1px solid var(--ana-br); }
+.t-adi  { background: var(--adi);  color: var(--adi-dk);  border: 1px solid var(--adi-br); }
+.t-gym  { background: var(--gym);  color: var(--gym-dk);  border: 1px solid var(--gym-br); }
+.t-per  { background: var(--per);  color: var(--per-dk);  border: 1px solid var(--per-br); }
+.t-exm  { background: var(--exm);  color: var(--exm-dk);  border: 1px solid var(--exm-br); }
+.t-rec  { background: var(--rec);  color: var(--rec-dk);  border: 1px solid var(--rec-br); }
+
+/* ── TIPS SECTION ── */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tip-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.3rem;
+  transition: box-shadow 0.2s;
+}
+.tip-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+.tip-icon {
+  font-size: 1.8rem; margin-bottom: 0.7rem; display: block;
+}
+.tip-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; margin-bottom: 0.4rem;
+}
+.tip-desc {
+  font-size: 0.78rem; color: var(--muted);
+  line-height: 1.55; margin-bottom: 0.8rem;
+}
+.tip-when {
+  font-size: 0.73rem; font-weight: 600;
+  color: var(--accent2);
+  padding: 0.3rem 0.6rem;
+  background: var(--adi); border-radius: 4px;
+  display: inline-block;
+}
+
+.tip-card.pomodoro { border-top: 3px solid #e07a38; }
+.tip-card.blurting { border-top: 3px solid #2e7d56; }
+.tip-card.fichas   { border-top: 3px solid #3a4fa0; }
+.tip-card.resumen  { border-top: 3px solid #7040a0; }
+
+/* Pomodoro Timer */
+.pomo-timer {
+  background: linear-gradient(135deg, #fff8f4, #fde9d8);
+  border: 1px solid var(--org-br);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  display: flex; align-items: center;
+  gap: 1.5rem; flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.pomo-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem; color: var(--accent);
+  min-width: 80px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pomo-label { font-size: 0.72rem; color: var(--muted); text-align: center; }
+.pomo-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pomo-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 6px; border: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.pomo-btn.start  { background: var(--accent); color: #fff; }
+.pomo-btn.start:hover { background: #a04418; }
+.pomo-btn.pause  { background: var(--border); color: var(--text); }
+.pomo-btn.pause:hover { background: #d8d0c8; }
+.pomo-btn.reset  { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.pomo-btn.reset:hover { color: var(--text); border-color: var(--text); }
+.pomo-status { font-size: 0.75rem; color: var(--muted); align-self: center; }
+.pomo-count { font-weight: 600; color: var(--accent); }
+
+/* Materia tips accordion */
+.materia-tips { margin-top: 1.5rem; }
+.mat-tip-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+}
+.mat-tip-header {
+  padding: 0.8rem 1.1rem;
+  font-weight: 600; font-size: 0.85rem;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  transition: background 0.15s;
+}
+.mat-tip-header:hover { background: rgba(0,0,0,0.025); }
+.mat-tip-body {
+  padding: 0 1.1rem;
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+  font-size: 0.8rem; line-height: 1.6; color: var(--muted);
+}
+.mat-tip-body.open {
+  max-height: 400px;
+  padding: 0.7rem 1.1rem 1rem;
+}
+.mat-tip-body ul { padding-left: 1.1rem; }
+.mat-tip-body li { margin-bottom: 0.3rem; }
+.mat-tip-chevron { transition: transform 0.25s; font-size: 0.7rem; }
+.mat-tip-header.open .mat-tip-chevron { transform: rotate(180deg); }
+
+/* ── RESET BTN ── */
+.reset-wrap {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.clear-btn {
+  padding: 0.45rem 1.2rem;
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem; color: var(--muted); cursor: pointer;
+  transition: all 0.18s;
+}
+.clear-btn:hover { border-color: var(--exm-dk); color: var(--exm-dk); }
+
+footer {
+  text-align: center; padding: 1.5rem;
+  font-size: 0.72rem; color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .days-grid { grid-template-columns: 1fr; }
+  .hero, .section-wrap, .progress-wrap { padding-left: 1rem; padding-right: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <button class="nav-btn active" onclick="showSection('planner')">📅 Cronograma</button>
+  <button class="nav-btn" onclick="showSection('tips')">💡 Tips de estudio</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <h1>Guía de Estudio <em>Integral</em><br>
+    <span style="font-size:0.6em;color:var(--muted);font-style:normal;font-family:'Outfit',sans-serif;">1er Cuatrimestre 2026 · Bioquímica UNLP</span></h1>
+    <p>Análisis de Datos &nbsp;·&nbsp; Química Orgánica I &nbsp;·&nbsp; Anatomía e Histología</p>
+  </div>
+  <div class="legend">
+    <span class="leg"><span class="leg-dot" style="background:var(--org-dk)"></span>Orgánica</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--ana-dk)"></span>Anatomía</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--adi-dk)"></span>Análisis</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--gym-dk)"></span>Gym</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--per-dk)"></span>Personal</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--exm-dk)"></span>Parcial</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--rec-dk)"></span>Recuperatorio</span>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-info">
+    <span id="prog-text">Cargando...</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- PLANNER SECTION -->
+<div id="section-planner">
+  <div class="section-wrap">
+    <div class="section-title"><span class="icon">📅</span> Cronograma de estudio</div>
+    <p class="section-sub">Lunes 12/05 → Viernes 04/07 &nbsp;·&nbsp; Tildá cada tarea para registrar tu avance</p>
+  </div>
+  <div id="planner-app" style="max-width:1100px;margin:0 auto;padding:0 2rem 1rem;"></div>
+</div>
+
+<!-- TIPS SECTION -->
+<div id="section-tips" style="display:none">
+  <div class="section-wrap">
+    <div class="section-title"><span class="icon">💡</span> Tips de estudio personalizados</div>
+    <p class="section-sub">Métodos que ya usás, optimizados para cada materia y momento del cuatrimestre</p>
+
+    <!-- Metodos cards -->
+    <div class="tips-grid">
+
+      <div class="tip-card pomodoro">
+        <span class="tip-icon">🍅</span>
+        <div class="tip-name">Técnica Pomodoro</div>
+        <div class="tip-desc">
+          Bloques de <strong>25 min de foco</strong> + 5 min de descanso. Cada 4 ciclos, descanso largo de 20-30 min.
+          Ideal para sesiones largas de ejercicios o resolución de mecanismos.
+          <br><br>
+          <strong>Para Orgánica:</strong> 1 pomodoro = 1 mecanismo de reacción con ejemplos propios.<br>
+          <strong>Para Análisis:</strong> 1 pomodoro = 1 tipo de ejercicio hasta dominarlo.<br>
+          <strong>Para Anatomía:</strong> 1 pomodoro = 1 sistema + cuestionario de preguntas.
+        </div>
+        <span class="tip-when">📌 Úsala en sesiones de 90–120 min (3–4 pomodoros seguidos)</span>
+      </div>
+
+      <div class="tip-card blurting">
+        <span class="tip-icon">✍️</span>
+        <div class="tip-name">Método Blurting</div>
+        <div class="tip-desc">
+          Cerrás el apunte y escribís <strong>todo lo que recordás</strong> del tema en una hoja en blanco, sin parar.
+          Luego volvés al apunte y marcás los huecos en rojo. Solo esos estudiás de nuevo.
+          <br><br>
+          <strong>Para Anatomía:</strong> Ideal para sistemas completos. Dibujá y describí estructuras de memoria.<br>
+          <strong>Para Orgánica:</strong> Escribí mecanismos completos de memoria, paso a paso.<br>
+          <strong>Para Análisis:</strong> Reproducí demostraciones o resoluciones sin mirar.
+        </div>
+        <span class="tip-when">📌 Úsala la semana previa a cada parcial para detectar huecos</span>
+      </div>
+
+      <div class="tip-card fichas">
+        <span class="tip-icon">🗂️</span>
+        <div class="tip-name">Fichas de estudio</div>
+        <div class="tip-desc">
+          Frente: pregunta, concepto o mecanismo. Dorso: respuesta completa.
+          Revisalas con el <strong>sistema de cajas</strong>: si la respondés bien, pasa a la siguiente; si no, volvés al principio.
+          <br><br>
+          <strong>Orgánica:</strong> Ficha por mecanismo de reacción (reactivos → productos → intermediario).<br>
+          <strong>Anatomía:</strong> Ficha por sistema: función, estructura, histología relevante.<br>
+          <strong>Análisis:</strong> Ficha de fórmulas clave + cuándo se aplica cada una.
+        </div>
+        <span class="tip-when">📌 Hacé fichas mientras estudiás; repasalas 10 min antes de dormir</span>
+      </div>
+
+      <div class="tip-card resumen">
+        <span class="tip-icon">📝</span>
+        <div class="tip-name">Resúmenes activos</div>
+        <div class="tip-desc">
+          No copiés el apunte: <strong>reescribí con tus palabras</strong>, usando esquemas, mapas conceptuales
+          o tablas comparativas. El resumen tiene que caber en 1–2 carillas por tema.
+          <br><br>
+          <strong>Orgánica:</strong> Tabla de reacciones: nombre / reactivos / condiciones / productos / uso.<br>
+          <strong>Anatomía:</strong> Mapa conceptual por sistema + cuadro comparativo de tejidos.<br>
+          <strong>Análisis:</strong> Formulario de 1 carilla por unidad con los teoremas + condiciones.
+        </div>
+        <span class="tip-when">📌 Hacé el resumen apenas terminás de estudiar un tema, no después</span>
+      </div>
+
+    </div>
+
+    <!-- Pomodoro timer -->
+    <div class="pomo-timer">
+      <div>
+        <div class="pomo-display" id="pomo-time">25:00</div>
+        <div class="pomo-label" id="pomo-phase">Foco 🍅</div>
+      </div>
+      <div>
+        <div class="pomo-controls">
+          <button class="pomo-btn start" id="pomo-start" onclick="pomodoroToggle()">▶ Iniciar</button>
+          <button class="pomo-btn reset" onclick="pomodoroReset()">↺ Reiniciar</button>
+        </div>
+        <div class="pomo-status" style="margin-top:0.5rem">
+          Ciclos completados hoy: <span class="pomo-count" id="pomo-count">0</span>
+        </div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--muted);max-width:200px;">
+        25 min foco → 5 min descanso<br>Cada 4 ciclos: 25 min descanso largo
+      </div>
+    </div>
+
+    <!-- Tips por materia -->
+    <div class="materia-tips">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:0.8rem;">Estrategia por materia</h3>
+
+      <div class="mat-tip-row">
+        <div class="mat-tip-header" onclick="toggleMatTip(this)">
+          <span>🟠 Química Orgánica I — Recuperatorio + 2do Parcial</span>
+          <span class="mat-tip-chevron">▼</span>
+        </div>
+        <div class="mat-tip-body">
+          <ul>
+            <li><strong>Semana 12–18/05 (integración):</strong> Estudiá los temas nuevos (T8 Sust. electrofílica aromática, T9 Adición electrofílica) durante la cursada y los seminarios. Los pomodoros nocturnos son para repasar T4-T7 (los que entraron en el 1er parcial). No estudies lo viejo y lo nuevo en el mismo bloque: separá por tema.</li>
+            <li><strong>Fichas:</strong> Una ficha por mecanismo, con el esquema completo. Para el recuperatorio necesitás dominar T1-T7; para el 2do parcial, T8-T12.</li>
+            <li><strong>Blurting semana del 19/05:</strong> Reproducí mecanismos T4-T7 de memoria. Si bloqueás, solo estudiás eso. El fin de semana 17-18/05 hacé lo mismo con T8-T9.</li>
+            <li><strong>Resumen de 2 carillas:</strong> Armá una tabla maestra de reacciones: nombre / tipo / condiciones / ejemplo. Una para T1-T7, otra para T8-T12.</li>
+            <li><strong>Para el 2do parcial (03/07):</strong> Las semanas de junio usá los ejercicios de parciales anteriores de la cátedra. Priorizá los mecanismos paso a paso sobre la memorización de nombres.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mat-tip-row">
+        <div class="mat-tip-header" onclick="toggleMatTip(this)">
+          <span>🟢 Anatomía e Histología — Parcial semana 23/06</span>
+          <span class="mat-tip-chevron">▼</span>
+        </div>
+        <div class="mat-tip-body">
+          <ul>
+            <li><strong>Desde el 12/05:</strong> Tenés Sist. Nervioso 3, Endocrino, Digestivo 1 y 2, Genitales y Urinario para cursar. Estudiá cada sistema <em>antes</em> de la clase del martes (leé el apunte la noche anterior).</li>
+            <li><strong>Fichas:</strong> Una ficha por sistema: función general / histología del tejido principal / patología relevante si la dan.</li>
+            <li><strong>Blurting:</strong> Dibujá el esquema del sistema de memoria. Para Sist. Nervioso, dibujá el arco reflejo o la neurona. Para Digestivo, la pared general del tubo digestivo.</li>
+            <li><strong>Mapas conceptuales:</strong> Al final de cada semana, conectá el sistema nuevo con los anteriores. ¿Qué tienen en común el Endocrino y el Nervioso? Ese tipo de conexión queda en el parcial.</li>
+            <li><strong>Cuestionarios:</strong> Buscá los cuestionarios de la cátedra y respondelos de memoria (blurting aplicado). Son el mejor predictor de lo que pregunta el parcial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mat-tip-row">
+        <div class="mat-tip-header" onclick="toggleMatTip(this)">
+          <span>🔵 Análisis de Datos — Parcial 29/06</span>
+          <span class="mat-tip-chevron">▼</span>
+        </div>
+        <div class="mat-tip-body">
+          <ul>
+            <li><strong>Dinámica:</strong> Las clases son lunes y viernes. El mismo día de la clase, hacé al menos 1 pomodoro de ejercicios sobre lo visto. Si dejás para después, se acumula.</li>
+            <li><strong>Fichas de fórmulas:</strong> Por cada unidad, una ficha con: nombre del método/teorema, fórmula, condiciones de uso, ejemplo numérico. Esta ficha la repasás 5 min antes de dormir.</li>
+            <li><strong>Resumen por unidad:</strong> 1 carilla máximo. Incluí un ejemplo resuelto a mano. Lo que podés explicarle a alguien más lo sabés de verdad.</li>
+            <li><strong>Ejercicios:</strong> No avances al siguiente tipo de ejercicio hasta dominar el anterior. Usá pomodoros: 1 tipo de problema por ciclo.</li>
+            <li><strong>Semana del 22-29/06:</strong> Armá un formulario de 1 carilla con TODO lo que entra. Llevalo a la consulta y preguntá solo lo que no podés resolver con ese formulario.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mat-tip-row">
+        <div class="mat-tip-header" onclick="toggleMatTip(this)">
+          <span>⚡ Gestión del tiempo y bienestar</span>
+          <span class="mat-tip-chevron">▼</span>
+        </div>
+        <div class="mat-tip-body">
+          <ul>
+            <li><strong>Intercalación:</strong> El cronograma alterna materias a propósito. No estudies la misma materia más de 2 horas seguidas: el cerebro consolida mejor cuando cambia de contexto.</li>
+            <li><strong>Gym = recuperación cognitiva:</strong> Los días de gimnasio son obligatorios. El ejercicio físico mejora la consolidación de memoria declarativa. No lo canceles en época de parciales.</li>
+            <li><strong>Meal prep:</strong> Proteína suficiente (1.6–2g/kg/día) es literalmente necesaria para que el cerebro funcione bien bajo estrés. El sábado de meal prep es tan importante como el estudio.</li>
+            <li><strong>Regla del último pomodoro:</strong> El último bloque de estudio del día siempre es repaso de lo ya aprendido, nunca materia nueva. Así consolidás mejor mientras dormís.</li>
+            <li><strong>La semana del parcial:</strong> No estudies material nuevo. Solo repaso, ejercicios y descanso. Quien estudia nuevo la semana del parcial llega saturada y sin consolidar nada.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- RESET -->
+<div class="reset-wrap">
+  <button class="clear-btn" onclick="clearAll()">Resetear todo el progreso</button>
+</div>
+
+<footer>Guía de Estudio Integral · 1er Cuatrimestre 2026 · Bioquímica UNLP · Guardado automáticamente en tu navegador</footer>
+
+<script>
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+function showSection(id) {
+  document.getElementById('section-planner').style.display = id === 'planner' ? '' : 'none';
+  document.getElementById('section-tips').style.display    = id === 'tips'    ? '' : 'none';
+  document.querySelectorAll('.nav-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0 && id==='planner') || (i===1 && id==='tips'));
+  });
+}
+
+// ─── ACCORDION ────────────────────────────────────────────────────────────────
+function toggleMatTip(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('open', !isOpen);
+}
+
+// ─── POMODORO ─────────────────────────────────────────────────────────────────
+let pomoInterval = null;
+let pomoSeconds  = 25 * 60;
+let pomoRunning  = false;
+let pomoCycles   = 0;
+let pomoPhase    = 'focus'; // 'focus' | 'short' | 'long'
+
+function pomodoroTick() {
+  pomoSeconds--;
+  updatePomoDisplay();
+  if (pomoSeconds <= 0) {
+    clearInterval(pomoInterval); pomoInterval = null; pomoRunning = false;
+    if (pomoPhase === 'focus') {
+      pomoCycles++;
+      document.getElementById('pomo-count').textContent = pomoCycles;
+      if (pomoCycles % 4 === 0) {
+        pomoPhase = 'long'; pomoSeconds = 25 * 60;
+        document.getElementById('pomo-phase').textContent = 'Descanso largo ☕';
+      } else {
+        pomoPhase = 'short'; pomoSeconds = 5 * 60;
+        document.getElementById('pomo-phase').textContent = 'Descanso corto 😌';
+      }
+    } else {
+      pomoPhase = 'focus'; pomoSeconds = 25 * 60;
+      document.getElementById('pomo-phase').textContent = 'Foco 🍅';
+    }
+    document.getElementById('pomo-start').textContent = '▶ Iniciar';
+    updatePomoDisplay();
+  }
+}
+
+function pomodoroToggle() {
+  if (pomoRunning) {
+    clearInterval(pomoInterval); pomoInterval = null; pomoRunning = false;
+    document.getElementById('pomo-start').textContent = '▶ Continuar';
+  } else {
+    pomoRunning = true;
+    pomoInterval = setInterval(pomodoroTick, 1000);
+    document.getElementById('pomo-start').textContent = '⏸ Pausar';
+  }
+}
+
+function pomodoroReset() {
+  clearInterval(pomoInterval); pomoInterval = null; pomoRunning = false;
+  pomoPhase = 'focus'; pomoSeconds = 25 * 60;
+  document.getElementById('pomo-phase').textContent = 'Foco 🍅';
+  document.getElementById('pomo-start').textContent = '▶ Iniciar';
+  updatePomoDisplay();
+}
+
+function updatePomoDisplay() {
+  const m = String(Math.floor(pomoSeconds / 60)).padStart(2,'0');
+  const s = String(pomoSeconds % 60).padStart(2,'0');
+  document.getElementById('pomo-time').textContent = `${m}:${s}`;
+}
+
+// ─── TASK DATA ─────────────────────────────────────────────────────────────────
+// Tags: org | ana | adi | gym | per | exm | rec
+const T = { org:'org', ana:'ana', adi:'adi', gym:'gym', per:'per', exm:'exm', rec:'rec' };
+
+const WEEKS = [
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 1  · 12-18 may
+  // FOCO: Integrar T8 (nuevo) + repasar T4-T7 (recuperatorio 23/05)
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '12 – 18 de mayo',
+    note: '⚠️ Recuperatorio Orgánica: 23/05',
+    days: [
+      {
+        date: '12/05', label: 'Lunes',
+        tasks: [
+          { id: 'l1201', tag: T.adi, text: 'Análisis · Cursada U5 (9:30-11:30)' },
+          { id: 'l1202', tag: T.org, text: 'Orgánica · Cursada T8: Sust. Electrofílica Aromática (12:00-15:30)' },
+          { id: 'l1203', tag: T.gym, text: 'Gimnasio (si es semana de lunes — 2 hs)' },
+          { id: 'l1204', tag: T.org, text: 'Orgánica · Noche: Repasar T4 — Reacciones de sustitución radicalaria y nucleofílica (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '13/05', label: 'Martes',
+        tasks: [
+          { id: 'ma1301', tag: T.ana, text: 'Anatomía · Cursada: Sistema Nervioso 3 (9:00-12:00)' },
+          { id: 'ma1302', tag: T.org, text: 'Orgánica · Cursada: Cromatografía — Seminario Lab (12:30-15:30)' },
+          { id: 'ma1303', tag: T.org, text: 'Orgánica · Noche: Repasar T5 — Sustitución nucleofílica aromática I (1 pomodoro)' },
+          { id: 'ma1304', tag: T.ana, text: 'Anatomía · Ficha: Sistema Nervioso 3 — estructuras y función (15 min)' },
+        ]
+      },
+      {
+        date: '14/05', label: 'Miércoles',
+        tasks: [
+          { id: 'mi1401', tag: T.ana, text: 'Anatomía · Cursada: TP Sistema Nervioso (9:00-12:00)' },
+          { id: 'mi1402', tag: T.org, text: 'Orgánica · Cursada: S8 — Sust. Electrofílica Aromática Seminario (12:00-15:00)' },
+          { id: 'mi1403', tag: T.org, text: 'Orgánica · Noche: Repasar T5-II y T6 — Reacciones de eliminación y aromaticidad (1 pomodoro)' },
+          { id: 'mi1404', tag: T.ana, text: 'Anatomía · Resumen de 1 carilla: Sist. Nervioso completo (semanas 8-10)' },
+        ]
+      },
+      {
+        date: '15/05', label: 'Jueves',
+        tasks: [
+          { id: 'j1501', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j1502', tag: T.org, text: 'Orgánica · Repasar T7 — Aromaticidad y sust. nucleofílica aromática (1 pomodoro)' },
+          { id: 'j1503', tag: T.org, text: 'Orgánica · Ejercicios T4-T7: mecanismos completos de memoria (1 pomodoro)' },
+          { id: 'j1504', tag: T.adi, text: 'Análisis · Ejercicios Unidad 5 (1 pomodoro)' },
+          { id: 'j1505', tag: T.ana, text: 'Anatomía · Leer Sist. Endocrino para cursada del 19/05 (30 min)' },
+        ]
+      },
+      {
+        date: '15/05b', label: 'Viernes',
+        tasks: [
+          { id: 'f1501', tag: T.adi, text: 'Análisis · Cursada U5 (9:30-11:30)' },
+          { id: 'f1502', tag: T.org, text: 'Orgánica · T9: Adición Electrofílica a alquenos y alquinos — lectura y notas (1 pomodoro)' },
+          { id: 'f1503', tag: T.org, text: 'Orgánica · Fichas T8: mecanismos de sustitución electrofílica aromática' },
+          { id: 'f1504', tag: T.adi, text: 'Análisis · Síntesis U5: resumen 1 carilla + fichas de fórmulas' },
+        ]
+      },
+      {
+        date: '16/05', label: 'Sábado',
+        tasks: [
+          { id: 's1601', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's1602', tag: T.per, text: 'Meal prep: viandas altas en proteína 🥩' },
+          { id: 's1603', tag: T.org, text: 'Orgánica · BLURTING T4-T6: mecanismos de memoria en hoja en blanco (2 pomodoros)' },
+          { id: 's1604', tag: T.org, text: 'Orgánica · Marcar huecos del blurting y estudiar solo eso (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '17/05', label: 'Domingo',
+        tasks: [
+          { id: 'd1701', tag: T.org, text: 'Orgánica · BLURTING T7-T8: mecanismos de memoria (2 pomodoros)' },
+          { id: 'd1702', tag: T.org, text: 'Orgánica · Ejercicios de parciales anteriores T4-T8 (1 pomodoro)' },
+          { id: 'd1703', tag: T.ana, text: 'Anatomía · Cuestionario Sist. Nervioso 1-2-3: responder de memoria' },
+          { id: 'd1704', tag: T.adi, text: 'Análisis · Repaso U5 + avance U6 lectura inicial' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 2  · 19-25 may
+  // FOCO: Afinar recuperatorio (T4-T9). Últimos días: solo repaso suave.
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '19 – 25 de mayo',
+    note: '🟡 Recuperatorio Orgánica: viernes 23/05',
+    days: [
+      {
+        date: '19/05', label: 'Lunes',
+        tasks: [
+          { id: 'l1901', tag: T.adi, text: 'Análisis · Cursada U5/U6 (9:30-11:30)' },
+          { id: 'l1902', tag: T.org, text: 'Orgánica · Cursada: Unidad 6 nuevo (12:00-15:30)' },
+          { id: 'l1903', tag: T.gym, text: 'Gimnasio (si es semana de lunes — 2 hs)' },
+          { id: 'l1904', tag: T.org, text: 'Orgánica · Noche: Ejercicios integradores T4-T9 (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '20/05', label: 'Martes',
+        tasks: [
+          { id: 'ma2001', tag: T.ana, text: 'Anatomía · Cursada: Sistema Endocrino (9:00-12:00)' },
+          { id: 'ma2002', tag: T.org, text: 'Orgánica · Cursada: TP Cromatografía S9 — Adición electrofílica (12:30-15:30)' },
+          { id: 'ma2003', tag: T.org, text: 'Orgánica · Noche: Repaso mecanismos más difíciles T4-T7 (1 pomodoro)' },
+          { id: 'ma2004', tag: T.ana, text: 'Anatomía · Ficha Sistema Endocrino: glándulas, hormonas clave' },
+        ]
+      },
+      {
+        date: '21/05', label: 'Miércoles',
+        tasks: [
+          { id: 'mi2101', tag: T.ana, text: 'Anatomía · Cursada: TP Sistema Endocrino (9:00-12:00)' },
+          { id: 'mi2102', tag: T.org, text: 'Orgánica · Cursada: S9 Adición electrofílica seminario (12:00-15:00)' },
+          { id: 'mi2103', tag: T.org, text: 'Orgánica · Noche: Repaso SUAVE T8-T9 + ver fichas (30 min). NO material nuevo.' },
+          { id: 'mi2104', tag: T.adi, text: 'Análisis · Ejercicios U6 (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '22/05', label: 'Jueves',
+        tasks: [
+          { id: 'j2201', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j2202', tag: T.org, text: 'Orgánica · Repaso final suave: recorrer fichas T4-T9 (45 min). Nada nuevo.' },
+          { id: 'j2203', tag: T.per, text: '🛌 Dormir temprano — recuperatorio mañana' },
+          { id: 'j2204', tag: T.ana, text: 'Anatomía · Leer Sist. Digestivo 1 para cursada del 26/05 (20 min)' },
+        ]
+      },
+      {
+        date: '23/05', label: 'Viernes',
+        isRecup: true,
+        tasks: [
+          { id: 'f2301', tag: T.rec, text: '🟡 RECUPERATORIO — 2da fecha 1er Parcial Orgánica I' },
+          { id: 'f2302', tag: T.adi, text: 'Análisis · Cursada U6 (9:30-11:30) — cursada normal' },
+          { id: 'f2303', tag: T.per, text: 'Post-recuperatorio: descanso y celebración 🥂' },
+        ]
+      },
+      {
+        date: '24/05', label: 'Sábado',
+        tasks: [
+          { id: 's2401', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's2402', tag: T.per, text: 'Meal prep semanal 🥩' },
+          { id: 's2403', tag: T.ana, text: 'Anatomía · Sistema Digestivo 1 — estudio completo (2 pomodoros)' },
+          { id: 's2404', tag: T.org, text: 'Orgánica · Arrancar T10: Adición Nucleofílica al Carbonilo — lectura + notas (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '25/05', label: 'Domingo (Feriado)',
+        tasks: [
+          { id: 'd2501', tag: T.ana, text: 'Anatomía · Cuestionario Sist. Nervioso + Endocrino + Digestivo 1 (blurting)' },
+          { id: 'd2502', tag: T.adi, text: 'Análisis · Cerrar U6 — síntesis y fichas de fórmulas' },
+          { id: 'd2503', tag: T.org, text: 'Orgánica · T10 completo + fichas de mecanismos de carbonilo (1 pomodoro)' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 3  · 26 may – 01 jun
+  // FOCO: T10-T11 (2do parcial) + Anatomía Digestivo 2 + Análisis U7
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '26 de mayo – 01 de junio',
+    note: 'Arranca la recta final hacia los 3 parciales',
+    days: [
+      {
+        date: '26/05', label: 'Lunes',
+        tasks: [
+          { id: 'l2601', tag: T.adi, text: 'Análisis · Cursada U6/U7 (9:30-11:30)' },
+          { id: 'l2602', tag: T.org, text: 'Orgánica · Cursada: Unidad 6 cont. (12:00-15:30)' },
+          { id: 'l2603', tag: T.gym, text: 'Gimnasio (si es semana de lunes)' },
+          { id: 'l2604', tag: T.org, text: 'Orgánica · Noche: T11 — Reacciones Ácido-Base y REDOX (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '27/05', label: 'Martes',
+        tasks: [
+          { id: 'ma2701', tag: T.ana, text: 'Anatomía · Cursada: Sistema Digestivo 1 (9:00-12:00)' },
+          { id: 'ma2702', tag: T.org, text: 'Orgánica · Cursada: S10 — Adición Nucleofílica Carbonilo (12:30-15:30)' },
+          { id: 'ma2703', tag: T.org, text: 'Orgánica · Noche: Ejercicios T10 + S10 (1 pomodoro)' },
+          { id: 'ma2704', tag: T.ana, text: 'Anatomía · Ficha Sistema Digestivo 1' },
+        ]
+      },
+      {
+        date: '28/05', label: 'Miércoles',
+        tasks: [
+          { id: 'mi2801', tag: T.ana, text: 'Anatomía · Cursada: TP Sistema Digestivo 1 (9:00-12:00)' },
+          { id: 'mi2802', tag: T.org, text: 'Orgánica · Cursada: TP4 Destilación + S10 cont. (12:00-15:00)' },
+          { id: 'mi2803', tag: T.adi, text: 'Análisis · Ejercicios U7 (1 pomodoro)' },
+          { id: 'mi2804', tag: T.org, text: 'Orgánica · Noche: T11 Ácido-Base — ejercicios (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '29/05', label: 'Jueves',
+        tasks: [
+          { id: 'j2901', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j2902', tag: T.org, text: 'Orgánica · T12: Espectroscopía UV/IR — lectura y notas (1 pomodoro)' },
+          { id: 'j2903', tag: T.ana, text: 'Anatomía · Cuestionario Digestivo 1 + blurting de estructura (1 pomodoro)' },
+          { id: 'j2904', tag: T.adi, text: 'Análisis · U7 teoría completa + resumen 1 carilla' },
+        ]
+      },
+      {
+        date: '30/05', label: 'Viernes',
+        tasks: [
+          { id: 'f3001', tag: T.adi, text: 'Análisis · Cursada U7 (9:30-11:30)' },
+          { id: 'f3002', tag: T.org, text: 'Orgánica · Clase de consulta (Parcial de Inorgánica — cron.) / avanzar S11' },
+          { id: 'f3003', tag: T.ana, text: 'Anatomía · Leer Sist. Digestivo 2 para cursada del 02/06' },
+          { id: 'f3004', tag: T.org, text: 'Orgánica · Noche: S11 — Ácido-Base y REDOX Seminario (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '31/05', label: 'Sábado',
+        tasks: [
+          { id: 's3101', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's3102', tag: T.per, text: 'Meal prep semanal 🥩' },
+          { id: 's3103', tag: T.org, text: 'Orgánica · BLURTING T10-T11: mecanismos de memoria (2 pomodoros)' },
+          { id: 's3104', tag: T.org, text: 'Orgánica · Marcar huecos del blurting y estudiar solo eso (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '01/06', label: 'Domingo',
+        tasks: [
+          { id: 'd0101', tag: T.ana, text: 'Anatomía · Sistema Digestivo 2 — estudio completo (2 pomodoros)' },
+          { id: 'd0102', tag: T.adi, text: 'Análisis · U7 — ejercicios integradores y síntesis' },
+          { id: 'd0103', tag: T.org, text: 'Orgánica · T12 Espectroscopía + fichas (1 pomodoro)' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 4  · 02 – 08 jun
+  // FOCO: T12 + S12 (último tema 2do parcial) + Anatomía Genitales + Análisis U8
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '02 – 08 de junio',
+    note: 'Último contenido nuevo de Orgánica',
+    days: [
+      {
+        date: '02/06', label: 'Lunes',
+        tasks: [
+          { id: 'l0201', tag: T.adi, text: 'Análisis · Cursada U8 (9:30-11:30)' },
+          { id: 'l0202', tag: T.org, text: 'Orgánica · Cursada: Unidad 6 final + Consultas (12:00-15:30)' },
+          { id: 'l0203', tag: T.gym, text: 'Gimnasio (si es semana de lunes)' },
+          { id: 'l0204', tag: T.org, text: 'Orgánica · Noche: S12 Espectroscopía — ejercicios de interpretación (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '03/06', label: 'Martes',
+        tasks: [
+          { id: 'ma0301', tag: T.ana, text: 'Anatomía · Cursada: Sistema Digestivo 2 (9:00-12:00)' },
+          { id: 'ma0302', tag: T.org, text: 'Orgánica · Cursada: T12 Espectroscopía UV e IR (12:30-15:30)' },
+          { id: 'ma0303', tag: T.ana, text: 'Anatomía · Ficha Sistema Digestivo 2 + comparación con Digestivo 1' },
+          { id: 'ma0304', tag: T.adi, text: 'Análisis · Ejercicios U8 (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '04/06', label: 'Miércoles',
+        tasks: [
+          { id: 'mi0401', tag: T.ana, text: 'Anatomía · Cursada: TP Sistema Digestivo 2 (9:00-12:00)' },
+          { id: 'mi0402', tag: T.org, text: 'Orgánica · Cursada: S12 Espectroscopía seminario (12:00-15:00)' },
+          { id: 'mi0403', tag: T.org, text: 'Orgánica · Noche: Tabla maestra T8-T12 — resumen de reacciones (1 carilla)' },
+          { id: 'mi0404', tag: T.ana, text: 'Anatomía · Leer Sist. Genitales para cursada del 09/06' },
+        ]
+      },
+      {
+        date: '05/06', label: 'Jueves',
+        tasks: [
+          { id: 'j0501', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j0502', tag: T.org, text: 'Orgánica · BLURTING T12: interpretar espectros de memoria (1 pomodoro)' },
+          { id: 'j0503', tag: T.ana, text: 'Anatomía · Cuestionario Digestivo 1+2 de memoria (blurting)' },
+          { id: 'j0504', tag: T.adi, text: 'Análisis · Cerrar U8 — resumen 1 carilla + fichas de fórmulas' },
+        ]
+      },
+      {
+        date: '06/06', label: 'Viernes',
+        tasks: [
+          { id: 'f0601', tag: T.adi, text: 'Análisis · Cursada U8 (9:30-11:30)' },
+          { id: 'f0602', tag: T.org, text: 'Orgánica · Consultas cátedra (si hay) / ejercicios de parcial T8-T12 (1 pomodoro)' },
+          { id: 'f0603', tag: T.org, text: 'Orgánica · Noche: Repaso integrador T8-T12 con tabla maestra (30 min)' },
+        ]
+      },
+      {
+        date: '07/06', label: 'Sábado',
+        tasks: [
+          { id: 's0701', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's0702', tag: T.per, text: 'Meal prep semanal 🥩' },
+          { id: 's0703', tag: T.org, text: 'Orgánica · Ejercicios de parciales anteriores completos T8-T12 (2 pomodoros)' },
+          { id: 's0704', tag: T.adi, text: 'Análisis · U5-U8 repaso general: ejercicios por unidad (2 pomodoros)' },
+        ]
+      },
+      {
+        date: '08/06', label: 'Domingo',
+        tasks: [
+          { id: 'd0801', tag: T.ana, text: 'Anatomía · Sistema Genitales — estudio completo (2 pomodoros)' },
+          { id: 'd0802', tag: T.org, text: 'Orgánica · BLURTING integrador T8-T12: sin apuntes, todos los mecanismos (1 pomodoro)' },
+          { id: 'd0803', tag: T.adi, text: 'Análisis · Simulacro de parcial: ejercicios variados bajo tiempo' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 5  · 09 – 15 jun
+  // FOCO: Repaso Orgánica + Anatomía Genitales/Urinario + Análisis repaso
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '09 – 15 de junio',
+    note: '2 semanas para Parcial Anatomía y Análisis',
+    days: [
+      {
+        date: '09/06', label: 'Lunes',
+        tasks: [
+          { id: 'l0901', tag: T.adi, text: 'Análisis · Cursada repaso U5-U8 (9:30-11:30)' },
+          { id: 'l0902', tag: T.org, text: 'Orgánica · Cursada: Cese actividades / consultas 2do Parcial (12:00-15:30)' },
+          { id: 'l0903', tag: T.gym, text: 'Gimnasio (si es semana de lunes)' },
+          { id: 'l0904', tag: T.org, text: 'Orgánica · Noche: Ejercicios de parcial — mecanismos más difíciles (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '10/06', label: 'Martes',
+        tasks: [
+          { id: 'ma1001', tag: T.ana, text: 'Anatomía · Cursada: Sistemas Genitales (9:00-12:00)' },
+          { id: 'ma1002', tag: T.org, text: 'Orgánica · Cursada: Consultas 2do Parcial (12:30-15:30)' },
+          { id: 'ma1003', tag: T.ana, text: 'Anatomía · Ficha Sist. Genitales: diferencias masculino/femenino' },
+          { id: 'ma1004', tag: T.adi, text: 'Análisis · Repaso U5-U8: ejercicios integradores (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '11/06', label: 'Miércoles',
+        tasks: [
+          { id: 'mi1101', tag: T.ana, text: 'Anatomía · Cursada: TP Sistemas Genitales (9:00-12:00)' },
+          { id: 'mi1102', tag: T.org, text: 'Orgánica · Cursada: Consultas finales (12:00-15:00)' },
+          { id: 'mi1103', tag: T.org, text: 'Orgánica · BLURTING TOTAL T8-T12: test de resistencia (2 pomodoros)' },
+          { id: 'mi1104', tag: T.ana, text: 'Anatomía · Leer Sist. Urinario para cursada del 16/06' },
+        ]
+      },
+      {
+        date: '12/06', label: 'Jueves',
+        tasks: [
+          { id: 'j1201', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j1202', tag: T.ana, text: 'Anatomía · Cuestionario integrador: Nervioso→Genitales (blurting total, 2 pomodoros)' },
+          { id: 'j1203', tag: T.adi, text: 'Análisis · Formulario 1 carilla con todo lo que entra al parcial' },
+          { id: 'j1204', tag: T.org, text: 'Orgánica · Repaso suave: fichas T8-T12 (30 min)' },
+        ]
+      },
+      {
+        date: '13/06', label: 'Viernes',
+        tasks: [
+          { id: 'f1301', tag: T.adi, text: 'Análisis · Cursada U8 / consultas (9:30-11:30)' },
+          { id: 'f1302', tag: T.ana, text: 'Anatomía · Sist. Urinario — estudio completo (2 pomodoros)' },
+          { id: 'f1303', tag: T.org, text: 'Orgánica · Ejercicios de parcial: 1 parcial completo anterior cronometrado (1.5 hs)' },
+        ]
+      },
+      {
+        date: '14/06', label: 'Sábado',
+        tasks: [
+          { id: 's1401', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's1402', tag: T.per, text: 'Meal prep semanal 🥩' },
+          { id: 's1403', tag: T.ana, text: 'Anatomía · BLURTING TOTAL: todos los sistemas desde Nervioso 1 (2 pomodoros)' },
+          { id: 's1404', tag: T.adi, text: 'Análisis · Simulacro de parcial cronometrado + corrección (2 pomodoros)' },
+        ]
+      },
+      {
+        date: '15/06', label: 'Domingo (Feriado)',
+        tasks: [
+          { id: 'd1501', tag: T.ana, text: 'Anatomía · Cuestionarios de cátedra — responder todos de memoria' },
+          { id: 'd1502', tag: T.org, text: 'Orgánica · Repaso suave: recorrer tabla maestra T8-T12 (30 min)' },
+          { id: 'd1503', tag: T.adi, text: 'Análisis · Últimas dudas: solo lo que no podés resolver con el formulario' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 6  · 16 – 22 jun
+  // FOCO: Semana previa a parciales. Solo repaso, cero material nuevo.
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '16 – 22 de junio',
+    note: '⚠️ Semana previa — CERO material nuevo',
+    days: [
+      {
+        date: '16/06', label: 'Lunes',
+        tasks: [
+          { id: 'l1601', tag: T.adi, text: 'Análisis · Cursada: Consultas parcial (9:30-11:30)' },
+          { id: 'l1602', tag: T.org, text: 'Orgánica · Cursada: Cese actividades (12:00-15:30)' },
+          { id: 'l1603', tag: T.gym, text: 'Gimnasio (si es semana de lunes)' },
+          { id: 'l1604', tag: T.ana, text: 'Anatomía · Repaso final: Sist. Urinario + últimas fichas (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '17/06', label: 'Martes',
+        tasks: [
+          { id: 'ma1701', tag: T.ana, text: 'Anatomía · Cursada: Sistema Urinario (9:00-12:00)' },
+          { id: 'ma1702', tag: T.org, text: 'Orgánica · Cursada: Consultas 2do Parcial (12:30-15:30)' },
+          { id: 'ma1703', tag: T.ana, text: 'Anatomía · Noche: Repaso general TODOS los sistemas (blurting 1 por sistema, 30 min)' },
+        ]
+      },
+      {
+        date: '18/06', label: 'Miércoles',
+        tasks: [
+          { id: 'mi1801', tag: T.ana, text: 'Anatomía · Cursada: TP Sistema Urinario (9:00-12:00)' },
+          { id: 'mi1802', tag: T.org, text: 'Orgánica · Cursada: Consultas finales (12:00-15:00)' },
+          { id: 'mi1803', tag: T.adi, text: 'Análisis · Repaso final: formulario + ejercicios de los más difíciles (1 pomodoro)' },
+          { id: 'mi1804', tag: T.ana, text: 'Anatomía · Consulta a la cátedra si hay dudas (turno mañana)' },
+        ]
+      },
+      {
+        date: '19/06', label: 'Jueves',
+        tasks: [
+          { id: 'j1901', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j1902', tag: T.ana, text: 'Anatomía · Cuestionario final integrado de memoria (1 pomodoro)' },
+          { id: 'j1903', tag: T.adi, text: 'Análisis · Repaso suave: recorrer apuntes, no estudiar nada nuevo (30 min)' },
+          { id: 'j1904', tag: T.per, text: '🛌 Dormir bien — parciales esta semana' },
+        ]
+      },
+      {
+        date: '20/06', label: 'Viernes (Feriado)',
+        tasks: [
+          { id: 'f2001', tag: T.ana, text: 'Anatomía · Repaso suave: leer resúmenes de cada sistema (no estudiar nuevo)' },
+          { id: 'f2002', tag: T.adi, text: 'Análisis · Formulario final + 2-3 ejercicios rápidos de repaso' },
+          { id: 'f2003', tag: T.per, text: '🛌 Descanso activo — caminata, estirar, buena comida' },
+        ]
+      },
+      {
+        date: '21/06', label: 'Sábado',
+        tasks: [
+          { id: 's2101', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's2102', tag: T.per, text: 'Meal prep semanal 🥩' },
+          { id: 's2103', tag: T.ana, text: 'Anatomía · Repaso muy suave: fichas + cuestionario clave (45 min). Nada nuevo.' },
+          { id: 's2104', tag: T.per, text: '🛌 Dormir temprano' },
+        ]
+      },
+      {
+        date: '22/06', label: 'Domingo',
+        tasks: [
+          { id: 'd2201', tag: T.ana, text: 'Anatomía · Repaso mental: repasar fichas leyendo, sin estrés (30 min)' },
+          { id: 'd2202', tag: T.org, text: 'Orgánica · Recorrer tabla maestra T8-T12 muy suavemente (20 min)' },
+          { id: 'd2203', tag: T.per, text: '🧘 Descanso total — noche relajada antes del parcial' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 7  · 23 – 29 jun
+  // FOCO: Parcial Anatomía + Parcial Análisis. Repaso Orgánica 2do Parcial.
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '23 – 29 de junio',
+    note: '🔴 Parcial Anatomía ~23-25/06 · 🔴 Parcial Análisis 29/06',
+    days: [
+      {
+        date: '23/06', label: 'Lunes/Martes',
+        isExam: true,
+        tasks: [
+          { id: 'ma2301', tag: T.exm, text: '🔴 PARCIAL ANATOMÍA E HISTOLOGÍA (semana 23-25/06)' },
+          { id: 'ma2302', tag: T.org, text: 'Orgánica · Cursada: Consultas y repaso 2do Parcial (12:30-15:30)' },
+        ]
+      },
+      {
+        date: '24/06', label: 'Miércoles',
+        tasks: [
+          { id: 'mi2401', tag: T.org, text: 'Orgánica · Cursada: Consultas 2do Parcial (12:00-15:00)' },
+          { id: 'mi2402', tag: T.adi, text: 'Análisis · Repaso final intensivo U5-U8 (2 pomodoros)' },
+          { id: 'mi2403', tag: T.org, text: 'Orgánica · Noche: Ejercicios T8-T12 (1 pomodoro)' },
+        ]
+      },
+      {
+        date: '25/06', label: 'Jueves',
+        tasks: [
+          { id: 'j2501', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j2502', tag: T.adi, text: 'Análisis · Simulacro final + corrección (2 pomodoros)' },
+          { id: 'j2503', tag: T.org, text: 'Orgánica · BLURTING final T8-T12 completo (1 pomodoro)' },
+          { id: 'j2504', tag: T.per, text: 'Descanso post-parcial Anatomía 💆' },
+        ]
+      },
+      {
+        date: '26/06', label: 'Viernes',
+        tasks: [
+          { id: 'f2601', tag: T.adi, text: 'Análisis · Cursada: Consultas finales parcial (9:30-11:30)' },
+          { id: 'f2602', tag: T.adi, text: 'Análisis · Repaso suave: formulario + ejercicios clave (30 min). Nada nuevo.' },
+          { id: 'f2603', tag: T.org, text: 'Orgánica · Repaso suave T8-T12 (20 min)' },
+        ]
+      },
+      {
+        date: '27/06', label: 'Sábado',
+        tasks: [
+          { id: 's2701', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's2702', tag: T.per, text: 'Meal prep semanal 🥩' },
+          { id: 's2703', tag: T.adi, text: 'Análisis · Repaso muy suave: solo fichas (20 min). Descansar.' },
+          { id: 's2704', tag: T.per, text: '🛌 Dormir temprano — parcial Análisis mañana' },
+        ]
+      },
+      {
+        date: '28/06', label: 'Domingo',
+        tasks: [
+          { id: 'd2801', tag: T.adi, text: 'Análisis · Leer formulario una vez — nada más (15 min)' },
+          { id: 'd2802', tag: T.org, text: 'Orgánica · Repaso T10-T12 suave (parcial 03/07)' },
+          { id: 'd2803', tag: T.per, text: '🛌 Dormir bien — Parcial Análisis mañana 💪' },
+        ]
+      },
+      {
+        date: '29/06', label: 'Lunes',
+        isExam: true,
+        tasks: [
+          { id: 'l2901', tag: T.exm, text: '🔴 PARCIAL ANÁLISIS DE DATOS' },
+          { id: 'l2902', tag: T.org, text: 'Orgánica · Cursada: Cese actividades (12:00-15:30)' },
+          { id: 'l2903', tag: T.per, text: '🎉 Celebrar post-parcial' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // SEMANA 8  · 30 jun – 06 jul
+  // FOCO: 2do Parcial Orgánica 03/07. Solo repaso T8-T12.
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    title: '30 de junio – 06 de julio',
+    note: '🔴 2do Parcial Orgánica: 03/07',
+    days: [
+      {
+        date: '30/06', label: 'Martes',
+        tasks: [
+          { id: 'ma3001', tag: T.org, text: 'Orgánica · Cursada: Consultas 2do Parcial (12:30-15:30)' },
+          { id: 'ma3002', tag: T.org, text: 'Orgánica · BLURTING FINAL: T8-T12 de memoria completo (2 pomodoros)' },
+          { id: 'ma3003', tag: T.per, text: 'Descanso post-parcial Análisis 💆' },
+        ]
+      },
+      {
+        date: '01/07', label: 'Miércoles',
+        tasks: [
+          { id: 'mi0101', tag: T.org, text: 'Orgánica · Cursada: Cese actividades / consultas (12:00-15:00)' },
+          { id: 'mi0102', tag: T.org, text: 'Orgánica · Ejercicios de parcial anteriores T8-T12 cronometrados (1 pomodoro)' },
+          { id: 'mi0103', tag: T.org, text: 'Orgánica · Revisar huecos del blurting del martes (30 min)' },
+        ]
+      },
+      {
+        date: '02/07', label: 'Jueves',
+        tasks: [
+          { id: 'j0201', tag: T.gym, text: 'Gimnasio 13:00–14:30 (hipertrofia)' },
+          { id: 'j0202', tag: T.org, text: 'Orgánica · Repaso suave: recorrer fichas T8-T12 (30 min). Nada nuevo.' },
+          { id: 'j0203', tag: T.per, text: '🛌 Descanso activo — dormir bien esta noche' },
+        ]
+      },
+      {
+        date: '03/07', label: 'Viernes',
+        isExam: true,
+        tasks: [
+          { id: 'f0301', tag: T.exm, text: '🔴 2do PARCIAL QUÍMICA ORGÁNICA I — 1ra Fecha' },
+          { id: 'f0302', tag: T.per, text: '🏆 ¡FIN DEL CUATRIMESTRE! Celebrá bien este logro 🎉' },
+        ]
+      },
+      {
+        date: '04/07', label: 'Sábado',
+        tasks: [
+          { id: 's0401', tag: T.gym, text: 'Gimnasio 9:00–11:00 (hipertrofia)' },
+          { id: 's0402', tag: T.per, text: 'Meal prep + DESCANSO TOTAL MERECIDO 🏆' },
+        ]
+      },
+      {
+        date: '05/07', label: 'Domingo',
+        tasks: [
+          { id: 'd0501', tag: T.per, text: '🌟 Día libre — ¡te lo ganaste! Disfrutá sin culpa.' },
+        ]
+      },
+    ]
+  },
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+function getState() {
+  try { return JSON.parse(localStorage.getItem('bioquimica_guia_v3') || '{}'); }
+  catch(e) { return {}; }
+}
+function setState(s) {
+  localStorage.setItem('bioquimica_guia_v3', JSON.stringify(s));
+}
+
+function toggleTask(id) {
+  const s = getState();
+  s[id] = !s[id];
+  setState(s);
+  const el = document.querySelector(`[data-id="${id}"]`);
+  if (el) el.classList.toggle('done', !!s[id]);
+  updateProgress();
+}
+
+function updateProgress() {
+  const s = getState();
+  let total = 0, done = 0;
+  WEEKS.forEach(w => w.days.forEach(d => d.tasks.forEach(t => {
+    total++; if (s[t.id]) done++;
+  })));
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('prog-text').textContent = `${done} de ${total} tareas completadas`;
+  document.getElementById('prog-pct').textContent  = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function clearAll() {
+  if (confirm('¿Segura que querés resetear todo el progreso? Esta acción no se puede deshacer.')) {
+    localStorage.removeItem('bioquimica_guia_v3');
+    document.querySelectorAll('.task-item.done').forEach(el => el.classList.remove('done'));
+    updateProgress();
+  }
+}
+
+// ─── TAG LABELS ───────────────────────────────────────────────────────────────
+const TAG_LABELS = {
+  org: 'Orgánica', ana: 'Anatomía', adi: 'Análisis',
+  gym: 'Gym', per: 'Personal', exm: 'PARCIAL', rec: 'RECUPER.'
+};
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function render() {
+  const s = getState();
+  const app = document.getElementById('planner-app');
+
+  app.innerHTML = WEEKS.map((wk, wi) => `
+    <div class="week-section">
+      <div class="week-header">
+        <span class="week-badge">Semana ${wi + 1}</span>
+        <span class="week-label">${wk.title}</span>
+        ${wk.note ? `<span class="week-note">${wk.note}</span>` : ''}
+      </div>
+      <div class="days-grid">
+        ${wk.days.map(day => `
+          <div class="day-card ${day.isExam ? 'exam-day' : ''} ${day.isRecup ? 'recup-day' : ''}">
+            <div class="day-header">
+              <span class="day-name">${day.label}</span>
+              <span class="day-date">${day.date}</span>
+            </div>
+            <ul class="task-list">
+              ${day.tasks.map(t => `
+                <li class="task-item ${s[t.id] ? 'done' : ''}" data-id="${t.id}" onclick="toggleTask('${t.id}')">
+                  <div class="chk"></div>
+                  <span class="tag t-${t.tag}">${TAG_LABELS[t.tag]}</span>
+                  <span class="tlabel">${t.text}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
